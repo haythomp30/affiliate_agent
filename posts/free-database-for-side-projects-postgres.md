@@ -1,3 +1,12 @@
+---
+title: "Free Database for Side Projects in 2026: Supabase, Neon, and the Postgres Playbook"
+slug: "free-database-for-side-projects-postgres"
+description: "The honest 2026 state of free Postgres hosting: Supabase, Neon, and Railway — free-tier limits, sleep policies, and how to pick one without overspending your first month."
+keywords: ["free postgres hosting", "supabase vs neon", "free database for side projects", "serverless postgres 2026", "railway postgres", "free tier database limits"]
+cta_trigger: "when you outgrow free"
+date: "2026-11-19"
+---
+
 # Free Database for Side Projects: Supabase, Neon, and the Postgres Playbook (2026)
 
 Your side project needs a database. The default answer has been "Postgres" for two decades, but the question in 2026 is less *which database* and more *who hosts it for free*. Here's the honest state of the free tier landscape, and how to pick the right one without overspending your first month.

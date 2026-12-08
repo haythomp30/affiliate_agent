@@ -1,3 +1,12 @@
+---
+title: "Free CI/CD for Personal Projects in 2026: GitHub Actions, GitLab CI, and Cloudflare"
+slug: "free-ci-cd-for-personal-projects"
+description: "Run tests and deploy on every push for $0. The 2026 CI/CD lineup for solo devs: GitHub Actions, GitLab CI/CD, and Cloudflare Pages + Workers, with honest limits for each."
+keywords: ["free ci cd", "github actions free tier", "gitlab ci free", "cloudflare pages workers", "free deployment for side projects", "ci for personal projects"]
+cta_trigger: "when you outgrow free"
+date: "2026-11-19"
+---
+
 # Free CI/CD for Personal Projects (2026)
 
 "Continuous Integration" sounds like enterprise jargon reserved for companies with 200 engineers. You don't need it in that sense. What you do need for a personal project: run your tests automatically, deploy to a live URL when you push, and never again type `npm run build` manually at 11pm. All of that is free, and here's the 2026 lineup.

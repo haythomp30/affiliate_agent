@@ -269,7 +269,7 @@ def build_index(posts_meta: list, base_url: str) -> str:
     <span class="cat">{html.escape(p.get("category", "Solo Dev Tools"))}</span>
     <h3>{html.escape(p["title"])}</h3>
     <p>{html.escape(p.get("description", ""))}</p>
-    <span class="meta">{p["date"]}</span>
+    <span class="meta">{p["date"][:10]}</span>
   </a>"""
         for p in posts_meta
     )

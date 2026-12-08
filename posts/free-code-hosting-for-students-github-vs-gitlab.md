@@ -1,3 +1,12 @@
+---
+title: "Free Code Hosting for Students in 2026: GitHub vs GitLab (and the Long Tail)"
+slug: "free-code-hosting-for-students-github-vs-gitlab"
+description: "Everything students get free on GitHub and GitLab in 2026 — private repos, CI minutes, storage, student packs — and when Gitea or SourceForge make sense instead."
+keywords: ["free code hosting for students", "github vs gitlab 2026", "github student pack", "free git hosting", "gitea", "free private repos for students"]
+cta_trigger: "when you outgrow free"
+date: "2026-11-19"
+---
+
 # Free Code Hosting for Students: GitHub vs GitLab (2026)
 
 "You'll need a GitHub account" shows up in so many CS curricula that students assume it comes with a hidden cost. It doesn't. And if you've been hesitating to push your first project because you think you need a paid plan, this post exists to clear that up — and help you actually pick the right platform for your coursework.

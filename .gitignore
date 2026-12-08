@@ -3,6 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
-preview_
+preview_*
 preview/
 .venv/

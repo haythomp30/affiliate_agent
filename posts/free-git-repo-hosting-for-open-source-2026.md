@@ -4,6 +4,7 @@ slug: "free-git-repo-hosting-for-open-source-2026"
 description: "Stop paying for repo hosting. These three free Git platforms give solo developers open source home, CI, and package registries without a cent."
 keywords: ["free git hosting 2026", "open source repo hosting", "github vs gitlab free tier", "free code hosting for solo developers", "free continuous integration for open source"]
 cta_trigger: "when you outgrow free"
+date: "2026-11-19"
 ---
 
 # Free Git Repo Hosting for Open Source in 2026: 3 Tools That Actually Save You Time
