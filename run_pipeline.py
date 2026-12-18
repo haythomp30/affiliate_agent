@@ -46,6 +46,8 @@ def commit_and_push(message: str) -> str:
         print("Nothing to commit.")
         return ""
     run(["git", "commit", "-m", message])
+    # Pull remote changes first to avoid non-fast-forward rejection
+    run(["git", "pull", "--rebase", "origin", "main"])
     out = run(["git", "push", "origin", "main"])
     print(f"Pushed to GitHub: {out}")
     return out
