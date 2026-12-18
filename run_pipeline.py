@@ -5,11 +5,11 @@ run_pipeline.py — the autonomous affiliate business pipeline.
 One command runs the whole loop:
 1. Generate new posts (if any topics are available)
 2. Build the site (HTML + index + sitemap)
-3. Commit and push to GitHub (triggers GitHub Actions deploy)
+3. Deploy site content to gh-pages branch (GitHub Pages serves from there)
 
 Usage:
     python run_pipeline.py              # full loop
-    python run_pipeline.py --no-push    # build only, no commit/push
+    python run_pipeline.py --no-push    # build only, no deploy
 """
 import argparse
 import subprocess
@@ -37,26 +37,34 @@ def build_site(base_url: str) -> str:
     print(out)
     return out
 
-def commit_and_push(message: str) -> str:
-    """Commit changes and push to GitHub."""
+def deploy_to_gh_pages(message: str) -> str:
+    """Commit site content and push to gh-pages branch."""
+    # Switch to gh-pages branch
+    run(["git", "checkout", "gh-pages"])
+    
+    # Add site content
     run(["git", "add", "-A"])
+    
     # Check if there's anything to commit
     status = run(["git", "status", "--porcelain"])
     if not status.strip():
         print("Nothing to commit.")
+        run(["git", "checkout", "main"])
         return ""
+    
     run(["git", "commit", "-m", message])
-    # Pull remote changes first to avoid non-fast-forward rejection
-    run(["git", "pull", "--rebase", "origin", "main"])
-    out = run(["git", "push", "origin", "main"])
-    print(f"Pushed to GitHub: {out}")
+    out = run(["git", "push", "origin", "gh-pages"])
+    print(f"Deployed to gh-pages: {out}")
+    
+    # Switch back to main
+    run(["git", "checkout", "main"])
     return out
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1, help="Posts to generate")
-    ap.add_argument("--no-push", action="store_true", help="Build only, skip commit/push")
-    ap.add_argument("--base-url", default="https://haythomp.github.io/affiliate_agent")
+    ap.add_argument("--no-push", action="store_true", help="Build only, skip deploy")
+    ap.add_argument("--base-url", default="https://haythomp30.github.io/affiliate_agent")
     args = ap.parse_args()
 
     print("=== Affiliate Business Pipeline ===\n")
@@ -67,9 +75,9 @@ def main():
     # 2. Build site
     build_site(args.base_url)
 
-    # 3. Commit and push
+    # 3. Deploy to gh-pages
     if not args.no_push:
-        commit_and_push("auto: generate posts + build site")
+        deploy_to_gh_pages("auto: deploy site")
 
     print("\n✅ Pipeline complete")
 
