@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Database for Side Projects in 2026: Supabase, Neon, and the Postgres Playbook</title>
+<meta name="description" content="The honest 2026 state of free Postgres hosting: Supabase, Neon, and Railway — free-tier limits, sleep policies, and how to pick one without overspending your first month.">
+<meta name="keywords" content="free postgres hosting,supabase vs neon,free database for side projects,serverless postgres 2026,railway postgres,free tier database limits">
+<link rel="stylesheet" href="https://haythomp30.github.io/affiliate_agent/css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://haythomp30.github.io/affiliate_agent/">💸 Solo Dev Income</a>
+  <nav><a href="https://haythomp30.github.io/affiliate_agent/">All posts</a></nav>
+</header>
+<main class="post">
+<h1>Free Database for Side Projects: Supabase, Neon, and the Postgres Playbook (2026)</h1>
+<p>Your side project needs a database. The default answer has been &quot;Postgres&quot; for two decades, but the question in 2026 is less <em>which database</em> and more <em>who hosts it for free</em>. Here&#x27;s the honest state of the free tier landscape, and how to pick the right one without overspending your first month.</p>
+<h2>The Problem</h2>
+<p>You&#x27;re building a SaaS-y thing, a dashboard, or a tool with user accounts. You need:</p>
+<ul>
+<li>A real relational database (Postgres, not a toy)</li>
+<li>Authentication (users, password reset, roles)</li>
+<li>A way to connect from your app without a port-forward at 2am</li>
+<li>A free tier generous enough that &quot;I&#x27;ll upgrade later&quot; doesn&#x27;t mean &quot;I&#x27;ll upgrade today at $90&quot;</li>
+<li>Easy connection from serverless functions, desktop apps, and scripts</li>
+</ul>
+<p>The good news: three services in 2026 check all five boxes at $0. Here&#x27;s how they differ.</p>
+<h2>Three Free Postgres Providers Worth Using in 2026</h2>
+<h3>1. Supabase (the &quot;Postgres + everything&quot; option)</h3>
+<p>Supabase wraps open-source Postgres in a full backend-as-a-service: you get a database, <strong>auto-generated REST API</strong>, <strong>realtime subscriptions</strong>, <strong>auth</strong>, <strong>storage</strong>, and <strong>edge functions</strong> — all from one dashboard, with a Postgres connection string underneath. The free tier is the most generous in the space: 500MB database, 1GB storage, 50,000 monthly auth users, and a free project that stays free as long as you keep it under the limits.</p>
+<p>The reason Supabase exists: it took the work of wiring Firebase (auth, RTDB, storage, functions) and said &quot;but with Postgres and real SQL.&quot; For a solo dev building an MVP, Supabase compresses what used to be four services into one project.</p>
+<h3>2. Neon (the &quot;serverless Postgres&quot; option)</h3>
+<p>Neon is Postgres that pauses when idle and scales to zero — your database costs $0 in storage when nobody&#x27;s hitting it. The free tier gives you 0.1 GiB of storage and 191.9 compute hours (enough to keep a hobby database online 24/7 most months). Neon&#x27;s architecture is genuinely interesting: it separates storage from compute using a page store, so branches (full read-write copies of your database) are cheap and instant. That&#x27;s a killer feature for side projects doing any dev work — branch &quot;staging&quot; and &quot;main&quot; in minutes.</p>
+<p>Use Neon if: you want pure Postgres without the extra auth/storage/services layer, you care about database branching for testing, or you want a provider that scales down to zero by default.</p>
+<h3>3. Railway (the &quot;I just want to deploy&quot; option)</h3>
+<p>Railway is a general app + database hosting platform. You can spin up a free Postgres instance (with a monthly usage cap and a $5 free credit that goes a long way) and your app in the same dashboard. The benefit: if your project has <em>more than a database</em> — a backend, a worker, a cron job, a Redis cache — Railway hosts all of it with sensible free tiers and no &quot;contact sales&quot; paywall. The Postgres on Railway is standard, no special features, but the platform integration (one network, one deploy, one bill) is where it shines.</p>
+<p>Use Railway if: your side project is a full app and you want one platform to host everything, database included.</p>
+<h2>Quick Comparison</h2>
+<table><tr><th></th><th>Supabase</th><th>Neon</th><th>Railway (Postgres add-on)</th></tr><tr><td>Storage free tier</td><td>500 MB</td><td>0.1 GiB</td><td>~$5/mo credit</td></tr><tr><td>Auth built-in</td><td>Yes (full suite)</td><td>No</td><td>No</td></tr><tr><td>Auto REST API</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Realtime</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Zero-cost when idle</td><td>No (storage always counts)</td><td>Yes (pauses)</td><td>Partially</td></tr><tr><td>Best for</td><td>MVP with auth + DB</td><td>Pure Postgres, branching</td><td>Full app hosting stack</td></tr></table>
+<p>A practical combo for a side project: <strong>Neon for the database + Supabase for auth (if your project needs it) + GitHub Actions for deploys.</strong> All free at hobby scale.</p>
+<h2>When You Outgrow Free: The Tool That Actually Scales</h2>
+
+<aside class="cta">
+  <p>👉 Ready to stop paying for a stack of tools that do the same job?</p>
+  <p><strong>systeme.io</strong>: landing pages, email, courses, and a 60% recurring commission — all in one free platform. Turn your readers into a recurring income stream.</p>
+  <a class="cta-btn" href="https://systeme.io/haythomp" target="_blank" rel="sponsored nofollow">Try systeme.io free &nbsp;→</a>
+</aside>
+
+<p>Your database is running, your auth works, and your app is live. Then you hit the moment every solo dev eventually does: <em>&quot;I need to tell people about this, get them to sign up, and actually charge them for it.&quot;</em></p>
+<p>That&#x27;s where <strong>Systeme.io</strong> earns its 60% recurring commission. For plans starting at $17/mo, you get a landing page, an email list with unlimited contacts, a checkout page, a member portal, and basic A/B testing. No separate Stripe + Mailchimp + Wix juggling. No &quot;enterprise plan required&quot; for basic funnels. When your free-tier database has proven the core idea, <a href="https://systeme.io/haythomp">Systeme.io →</a> is how you attach a $17/mo price tag and a 60% recurring commission to the thing you built.</p>
+<h2>FAQ</h2>
+<p><strong>Is my data safe on a free tier?</strong> All three use real Postgres under the hood with encryption at rest. For a side project, yes. For production customer data, check each provider&#x27;s SLA and backup policy — free tiers sometimes pause or archive after inactivity.</p>
+<p><strong>Can I migrate from one to another?</strong> Yes — they&#x27;re all speaking standard Postgres, so a <code>pg_dump</code> backup and restore works across all three. Don&#x27;t get married to one provider before you know your project&#x27;s scale.</p>
+<p><strong>Do I need Postgres specifically?</strong> For a side project, Postgres is the safest default. If you only need a key-value store, Redis (free on Railway/Render) is simpler. If you only need a document store, Mongo or Supabase PostgREST handles it. But for 90% of &quot;I need a database for my app,&quot; Postgres is the answer.</p>
+<p><strong>What does &quot;serverless Postgres&quot; actually mean?</strong> Compute that scales to zero when there are no active connections. Neon pauses your warehouse when no queries are running and resumes in about 500ms on the next connection. Your app doesn&#x27;t notice; your bill does.</p>
+<h2>The Bottom Line</h2>
+<p>You don&#x27;t need to spin up a $30/mo EC2 instance with a Postgres VM and a manual backup cron. <strong>Supabase</strong> if your project needs auth, REST, and realtime in one. <strong>Neon</strong> if you want pure Postgres with zero-cost idle billing and instant branches. <strong>Railway</strong> if you&#x27;re deploying a full stack and want one platform to run it all. And when those free tiers have proven your idea is real, <a href="https://systeme.io/haythomp">Systeme.io →</a> is the $17/mo tool that turns your working app into a paying one.</p>
+<a class="back" href="https://haythomp30.github.io/affiliate_agent/">← Back to all posts</a>
+</main>
+<footer>
+  <p>Independent developer. Affiliate links (systeme.io, 60% recurring) earn us a commission at no cost to you.</p>
+</footer>
+</body>
+</html>

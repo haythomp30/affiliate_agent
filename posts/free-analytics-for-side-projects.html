@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Analytics for Side Projects in 2026: GA4, Cloudflare, Umami, and Plausible</title>
+<meta name="description" content="Cookieless, privacy-friendly, or just-free-enough: the real cost of each analytics option, what free tiers actually include, and what to instrument first.">
+<meta name="keywords" content="free analytics for side projects,privacy friendly analytics,plausible vs umami,GA4 free,cloudflare web analytics">
+<link rel="stylesheet" href="https://haythomp30.github.io/affiliate_agent/css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://haythomp30.github.io/affiliate_agent/">💸 Solo Dev Income</a>
+  <nav><a href="https://haythomp30.github.io/affiliate_agent/">All posts</a></nav>
+</header>
+<main class="post">
+<h1>Free Analytics for Side Projects in 2026: GA4, Cloudflare, Umami, and Plausible</h1>
+<p>Side projects die of two causes: running out of money and running out of users. Analytics exists to tell you which one is happening — but the default choice, GA4, is a 400-pound dashboard configured for ad agencies, not for the person shipping a weekend tool.</p>
+<p>You don&#x27;t need enterprise analytics. You need three numbers: are people arriving, which page converts, and where do they leave. Everything else is noise dressed as insight.</p>
+<p>Here&#x27;s the honest 2026 map of free analytics — including the privacy-first options that skip cookie banners entirely — and what to actually instrument before you spend another weekend building.</p>
+<h2>The honest reality</h2>
+<table><tr><th>Option</th><th>Free tier (2026)</th><th>Privacy</th><th>The catch</th></tr><tr><td>Google Analytics 4</td><td>Free, essentially unlimited</td><td>Cookie banner territory in EU/UK; data goes to Google</td><td>Interface complexity; sampling and retention quirks</td></tr><tr><td>Cloudflare Web Analytics</td><td>Free</td><td>Cookieless, no banner needed</td><td>Only if your site is behind Cloudflare; metrics are basic</td></tr><tr><td>Umami</td><td>Open source (self-host free); hosted plans start low-cost</td><td>Cookieless option, GDPR-friendly posture</td><td>Self-hosting is your job; hosted free tier is limited</td></tr><tr><td>Plausible</td><td>Open source (self-host free); cloud is paid</td><td>Cookieless, ~1KB script, GDPR-friendly</td><td>Cloud has no permanent free tier — budget or self-host</td></tr></table>
+<h2>The #1 pick for zero-effort: Cloudflare Web Analytics</h2>
+<p>If your site already sits behind Cloudflare&#x27;s proxy (free plan is fine), turning on Web Analytics is a toggle — and what you get is genuinely sufficient for a side project.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Cookieless, consent-banner-free tracking (a real legal simplification in the EU)</li>
+<li>Pageviews, unique visitors, referrers, top pages, performance basics</li>
+<li>Zero maintenance — it&#x27;s part of the CDN you&#x27;re already using</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>Cloudflare-adjacent only. Origin elsewhere and you&#x27;re adding a proxy layer just for analytics, which is a strange trade.</li>
+<li>Metrics stop at &quot;what happened.&quot; No funnels, no events, no goals — the moment you need &quot;how many clicked the CTA,&quot; you&#x27;ve outgrown it.</li>
+<li>No historical data before activation, and granularity is day-level.</li>
+</ul>
+<h3>Best for</h3>
+<p>Everyone whose site is already on Cloudflare. It&#x27;s free, fast, and banner-free — the defaults done right.</p>
+<h2>Runner-up: Umami, the self-hostable middle ground</h2>
+<p>Umami is the open-source analytics tool that grew up. A ~2KB script, a clean dashboard, and an MIT-style license you can self-host without guilt.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Self-hosted: unlimited sites, unlimited events, your database, your retention policy</li>
+<li>Cookieless mode — no consent banner required in most jurisdictions (verify for yours)</li>
+<li>Basic funnels and event tracking in later versions; a REST API if you want to pipe data somewhere</li>
+<li>Optional hosted cloud with a low-cost entry tier if you don&#x27;t want to run it</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>Self-hosting means updates, backups, and the occasional migration — the same ops tax as any self-hosted service. For a side project, that&#x27;s a real cost measured in evenings.</li>
+<li>The hosted free tier (when offered) is quota-limited; serious usage means the paid plan.</li>
+<li>Fewer integrations than the Google-ecosystem tools.</li>
+</ul>
+<h3>Best for</h3>
+<p>Developers who want privacy-first analytics <em>and</em> event tracking, and don&#x27;t mind owning one more container.</p>
+<h2>The purist option: Plausible</h2>
+<p>Plausible is the privacy-analytics category leader: a ~1KB script, one dashboard page, no cookie banners, and metrics a human can actually read. The catch is purely structural: the cloud product is paid (from a low monthly price), with no permanent free tier — though self-hosting the open-source version is free.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>The cleanest possible analytics UX: goals, custom events, referrers, no noise</li>
+<li>Cookieless by design; GDPR/CCPA-friendly without configuration</li>
+<li>Self-host free forever via Docker if you accept the ops burden</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>Cloud costs money from day one — for a zero-budget side project, &quot;self-host or nothing&quot; is the honest framing</li>
+<li>Self-hosted Plausible requires ClickHouse and Postgres behind it — heavier ops than Umami&#x27;s stack</li>
+<li>No heatmap/session-recording features (which is a feature, unless you need them)</li>
+</ul>
+<h3>Best for</h3>
+<p>Projects with a budget-or-VPS bias toward privacy, and people who hate dashboards more than they hate configuration.</p>
+<h2>And GA4?</h2>
+<p>GA4 is free, unlimited, and powerful — for teams with an analyst. For a solo side project it&#x27;s overhead: the interface buries the three numbers you need, EU cookie-consent requirements apply, and data flows into Google&#x27;s ad ecosystem (which may or may not matter for your specific project — but know it&#x27;s a choice you&#x27;re making).</p>
+<p>If you use GA4 anyway, fine — pair it with a privacy-first tool for daily driving and use GA4 for deep dives. Just don&#x27;t let &quot;we have GA4&quot; be the reason you never instrument the one event that matters (the CTA click).</p>
+<h2>What to instrument (the actual advice)</h2>
+<p>Whatever tool you pick, wire exactly these before adding anything else:</p>
+<ol>
+<li><strong>Page view on every page</strong> — baseline traffic sanity</li>
+<li><strong>One goal: the CTA click</strong> — the button that moves people toward revenue. This is the only number that predicts income.</li>
+<li><strong>Referrer tracking</strong> — where your traffic actually comes from (it&#x27;s never where you think)</li>
+<li><strong>Weekly 10-minute review</strong> — same time every week; look at goal rate, not pageviews</li>
+</ol>
+<p>More dashboards won&#x27;t grow the project. The CTA-click number will, because it&#x27;s the leading indicator of the thing that pays you.</p>
+<h2>When you outgrow free</h2>
+
+<aside class="cta">
+  <p>👉 Ready to stop paying for a stack of tools that do the same job?</p>
+  <p><strong>systeme.io</strong>: landing pages, email, courses, and a 60% recurring commission — all in one free platform. Turn your readers into a recurring income stream.</p>
+  <a class="cta-btn" href="https://systeme.io/haythomp" target="_blank" rel="sponsored nofollow">Try systeme.io free &nbsp;→</a>
+</aside>
+
+<p>Analytics free tiers outlive most side projects — the real ceiling isn&#x27;t data, it&#x27;s what you do with it. Traffic arrives, the goal rate is measurable, and now the question flips from &quot;are people coming?&quot; to &quot;are they buying?&quot; Measuring interest is free forever; <em>capturing</em> it — the email list, the funnel, the checkout — is the platform decision.</p>
+<p>That&#x27;s <strong>when you outgrow free</strong> analytics: not when the dashboards stop, but when the numbers start demanding a business. <a href="https://systeme.io/haythomp">systeme.io</a> is the capture layer that pairs with any analytics stack — free plan includes the funnel and email pieces, 14-day trial, no card, so the conversion side of your project can exist before the paid side does.</p>
+<table><tr><th>Tool</th><th>Best for</th><th>Free tier survives…</th></tr><tr><td>Cloudflare Web Analytics</td><td>Sites already on Cloudflare</td><td>Indefinitely</td></tr><tr><td>Umami self-hosted</td><td>Privacy + events, DIY ops</td><td>Forever (your server)</td></tr><tr><td>Plausible self-hosted</td><td>Purist privacy, heavier ops</td><td>Forever (ClickHouse willing)</td></tr><tr><td>GA4</td><td>Deep dives, ecosystem gravity</td><td>Indefinitely (your patience)</td></tr><tr><td>systeme.io free</td><td>Converting the traffic you measure</td><td>Until funnel scale needs paid</td></tr></table>
+<h2>Bottom line</h2>
+<p>Turn on Cloudflare Web Analytics today if you&#x27;re already behind Cloudflare; otherwise self-host Umami or just use GA4 and resist the rabbit hole. Then instrument the CTA click — one goal, weekly review, ten minutes. Traffic you can&#x27;t convert is trivia; traffic you can is a business starting.</p>
+<p>Build the business side free: <a href="https://systeme.io/haythomp">systeme.io</a>.</p>
+<p><a href="#the-honest-reality">Back to the honest comparison table</a></p>
+<a class="back" href="https://haythomp30.github.io/affiliate_agent/">← Back to all posts</a>
+</main>
+<footer>
+  <p>Independent developer. Affiliate links (systeme.io, 60% recurring) earn us a commission at no cost to you.</p>
+</footer>
+</body>
+</html>

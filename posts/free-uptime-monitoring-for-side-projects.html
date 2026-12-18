@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Uptime Monitoring for Side Projects: 4 Ways to Know When Your Site Is Down</title>
+<meta name="description" content="UptimeRobot, Uptime Kuma, Better Stack, and a GitHub Actions cron trick — what&#x27;s actually free in 2026 and where each breaks.">
+<meta name="keywords" content="free uptime monitoring,uptime robot free,uptime kuma,is my site down,side project monitoring">
+<link rel="stylesheet" href="https://haythomp30.github.io/affiliate_agent/css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://haythomp30.github.io/affiliate_agent/">💸 Solo Dev Income</a>
+  <nav><a href="https://haythomp30.github.io/affiliate_agent/">All posts</a></nav>
+</header>
+<main class="post">
+<h1>Free Uptime Monitoring for Side Projects in 2026: UptimeRobot, Uptime Kuma, and DIY</h1>
+<p>Your side project is down right now. You know this because you&#x27;re reading an article about uptime monitoring instead of using your product. That&#x27;s the embarrassment this whole guide exists to prevent: a free layer of eyes watching your endpoint 24/7, paging you the minute it 500s.</p>
+<p>Uptime monitoring is the rare category where &quot;free&quot; is genuinely enough — a side project doesn&#x27;t need sub-minute checks from ten regions. What you need is <em>something</em> checking, <em>something</em> alerting, and <em>nothing</em> surprising you with a bill.</p>
+<p>Here are the four real options in 2026, ranked by how little they ask of you.</p>
+<h2>The honest reality</h2>
+<table><tr><th>Option</th><th>Free tier (2026)</th><th>Check frequency</th><th>The catch</th></tr><tr><td>UptimeRobot</td><td>50 monitors, 5-min interval</td><td>5 minutes</td><td>Alerts land by email/webhook; dashboard history is short</td></tr><tr><td>Uptime Kuma (self-hosted)</td><td>Unlimited — open source</td><td>Whatever you want</td><td>You host it; a down monitor can&#x27;t alert you if it&#x27;s on the same dead server</td></tr><tr><td>Better Stack</td><td>Small free quota of monitors/status pages</td><td>1–5 minutes free</td><td>Paid plans are where the good stuff lives</td></tr><tr><td>GitHub Actions cron</td><td>2,000 min/month free (public repos: unlimited-ish)</td><td>As often as you script</td><td>You write and maintain the script; no dashboard</td></tr></table>
+<h2>The #1 pick: UptimeRobot</h2>
+<p>UptimeRobot has been the default free uptime tool for over a decade, and the free tier hasn&#x27;t been gutted — it&#x27;s still 50 monitors checked every 5 minutes, forever.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>50 monitors for free — far more than a side project needs</li>
+<li>5-minute checks with HTTP 2xx/3xx/4xx/5xx keyword matching</li>
+<li>Email, webhook, Discord, Slack, and mobile push alerts on the free plan (push and some integrations can lag on free — test yours)</li>
+<li>Maintenance windows so deploys don&#x27;t page you</li>
+<li>A public status page option</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>5-minute granularity means your worst-case detection latency is 5 minutes plus alert delivery. Fine for side projects; not for production SaaS.</li>
+<li>Free dashboard history is short — you don&#x27;t get year-over-year uptime reports without paying.</li>
+<li>If <em>you</em> need SSL-expiry and domain-expiry monitoring, those are separate (paid-ish) features on some tiers.</li>
+</ul>
+<h3>Best for</h3>
+<p>Everyone. Start here. It takes four minutes to set up and it&#x27;s the difference between &quot;my site was down for 3 hours&quot; and &quot;my site was down for 3 hours, and I fixed it in 20.&quot;</p>
+<h2>Runner-up: Uptime Kuma, if you like running servers</h2>
+<p>Uptime Kuma is the open-source, self-hosted UptimeRobot. Docker compose it up and you get unlimited monitors, unlimited check frequency, beautiful dashboards, and ~50 notification integrations.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Unlimited monitors and checks — set 30-second intervals if you want</li>
+<li>Full control: where it runs, what it stores, who sees the dashboard</li>
+<li>Telegram, Discord, email, webhook, and a dozen other alert channels built in</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>The classic self-hosting trap: if Uptime Kuma runs on the same VPS as your project, a server outage takes out your monitor exactly when you need it. Run it somewhere else — a second cheap VPS, a container host, anything independent.</li>
+<li>Updates, backups, and uptime of the monitor itself are your job.</li>
+<li>No team features worth naming; it&#x27;s a single-admin tool by design.</li>
+</ul>
+<h3>Best for</h3>
+<p>Developers who already run infrastructure and want zero quotas. For everyone else, UptimeRobot&#x27;s free tier is less work.</p>
+<h2>Third option: Better Stack&#x27;s free tier</h2>
+<p>Better Stack (formerly Sentinel/Logs platform) offers a genuinely capable free tier: a handful of uptime monitors, a hosted status page, and incident management.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Free monitors with short check intervals</li>
+<li>A polished public status page — the kind you&#x27;d otherwise pay for</li>
+<li>Mobile app with push alerts</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>The free monitor count is small (single digits to low teens depending on the current promo — check before you commit)</li>
+<li>The best integrations and longer retention sit behind paid plans, and the upsell path is visible in the UI</li>
+<li>Status pages on free carry their branding</li>
+</ul>
+<h3>Best for</h3>
+<p>Projects that care about looking professional <em>right now</em> — a free status page with push alerts is a good look for a paid product&#x27;s launch week.</p>
+<h2>The DIY option: GitHub Actions cron</h2>
+<p>If you want zero third parties, a scheduled workflow can curl your endpoint and fail loudly:</p>
+<ol>
+<li>Create <code>.github/workflows/health.yml</code> with a <code>schedule:</code> trigger (GitHub&#x27;s cron minimum is 5 minutes, and scheduled workflows on free private repos consume your 2,000 monthly minutes — public repos are fine).</li>
+<li>In the job, <code>curl -fsS https://yourapp.com/healthz</code> — the <code>-f</code> flag makes curl exit non-zero on 4xx/5xx.</li>
+<li>On failure, open an issue or hit a webhook (Discord/Pushover/ntfy.sh all take a plain POST).</li>
+</ol>
+<p>You&#x27;ve now built a one-monitor uptime service for free. The downsides: no history graphs, no certificate-expiry warnings, no one to blame when the cron itself silently stops running (GitHub disables scheduled workflows on repos with no activity after 60 days — a genuinely surprising failure mode).</p>
+<h3>Best for</h3>
+<p>One critical endpoint, maximum paranoia, zero dashboards. Pair it with UptimeRobot rather than replacing it.</p>
+<h2>When you outgrow free</h2>
+
+<aside class="cta">
+  <p>👉 Ready to stop paying for a stack of tools that do the same job?</p>
+  <p><strong>systeme.io</strong>: landing pages, email, courses, and a 60% recurring commission — all in one free platform. Turn your readers into a recurring income stream.</p>
+  <a class="cta-btn" href="https://systeme.io/haythomp" target="_blank" rel="sponsored nofollow">Try systeme.io free &nbsp;→</a>
+</aside>
+
+<p>Uptime monitoring is one of the few categories where you may <em>never</em> outgrow free — 5-minute checks on 50 monitors covers most side projects forever. The outgrowing moment is different: it&#x27;s when the uptime dashboard stops being the metric that matters and revenue becomes the metric.</p>
+<p>That&#x27;s the transition from &quot;is it up?&quot; to &quot;is it making money?&quot; — and it&#x27;s <strong>when you outgrow free</strong> monitoring tools, the conversation shifts to funnels, email lists, and actually charging people. The platform that handles that for free to start is <a href="https://systeme.io/haythomp">systeme.io</a> — landing pages, email marketing, and checkout in one place, 14-day trial, no card required.</p>
+<table><tr><th>Tool</th><th>Best for</th><th>Free tier survives…</th></tr><tr><td>UptimeRobot</td><td>95% of side projects</td><td>Indefinitely</td></tr><tr><td>Uptime Kuma</td><td>You run independent infra</td><td>Forever (your server willing)</td></tr><tr><td>Better Stack free</td><td>Launch-week polish</td><td>Short bursts</td></tr><tr><td>GitHub Actions cron</td><td>One endpoint, zero vendors</td><td>As long as the repo stays active</td></tr><tr><td>systeme.io free plan</td><td>Monetizing the project</td><td>Until funnels need paying</td></tr></table>
+<h2>Bottom line</h2>
+<p>Set up UptimeRobot today: point it at your homepage <em>and</em> a real API health endpoint (not just <code>/</code> — static homepages stay up while your backend burns), enable push alerts, and test the alert by breaking something on purpose. Five minutes now beats three hours of &quot;wait, since when was it down?&quot; later.</p>
+<p>And keep the uptime page boring so you can spend the excitement budget on the part that pays you. Build that part free: <a href="https://systeme.io/haythomp">systeme.io</a>.</p>
+<p><a href="#the-honest-reality">Back to the honest comparison table</a></p>
+<a class="back" href="https://haythomp30.github.io/affiliate_agent/">← Back to all posts</a>
+</main>
+<footer>
+  <p>Independent developer. Affiliate links (systeme.io, 60% recurring) earn us a commission at no cost to you.</p>
+</footer>
+</body>
+</html>

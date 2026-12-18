@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Error Monitoring for Side Projects: 3 Ways to Catch Bugs Before Your Users Do (2026)</title>
+<meta name="description" content="Sentry, GlitchTip, and Rollbar compared on what&#x27;s actually free in 2026 — event caps, retention, and the moment upgrading makes sense.">
+<meta name="keywords" content="free error monitoring,error tracking for side projects,sentry free tier,glitchtip,bug tracking developers">
+<link rel="stylesheet" href="https://haythomp30.github.io/affiliate_agent/css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://haythomp30.github.io/affiliate_agent/">💸 Solo Dev Income</a>
+  <nav><a href="https://haythomp30.github.io/affiliate_agent/">All posts</a></nav>
+</header>
+<main class="post">
+<h1>Free Error Monitoring for Side Projects in 2026: Sentry, GlitchTip, and Rollbar</h1>
+<p>If you&#x27;re shipping a side project without error monitoring, you&#x27;re debugging blind. Your users hit a 500, you find out three days later when they email you (or don&#x27;t email you and just leave). Error monitoring turns that into a 30-second notification: what broke, which release, which user, what the stack trace looked like.</p>
+<p>The good news: the free tiers in 2026 are genuinely enough for a side project — if you pick the right one and stay under the caps. The bad news: &quot;free&quot; in this category means event quotas, and quotas are exactly where hobby projects get surprise bills or sudden blackouts.</p>
+<p>This guide compares three real options — Sentry&#x27;s free tier, self-hosted GlitchTip, and Rollbar&#x27;s free plan — on what you actually get, where each one breaks, and how to not get nailed by a quota you didn&#x27;t see coming.</p>
+<h2>The honest reality</h2>
+<table><tr><th>Tool</th><th>Free tier (2026)</th><th>The catch</th></tr><tr><td>Sentry (cloud)</td><td>Developer plan: ~5,000 errors/month, 1 user, 30-day retention</td><td>Team features, SSO, longer retention are paid</td></tr><tr><td>GlitchTip (self-hosted)</td><td>Unlimited — it&#x27;s open source</td><td>You pay for and babysit the server; hosted plan is paid</td></tr><tr><td>Rollbar (cloud)</td><td>Free plan: ~5,000 events/month, limited history</td><td>Event caps + short retention push you to paid fast</td></tr><tr><td>DIY (Sentry SDK → your own log)</td><td>Free</td><td>You build grouping, alerting, and dedup yourself</td></tr></table>
+<p>Every option here is real. The question is which trade-off matches your project.</p>
+<h2>The #1 pick: Sentry&#x27;s free Developer plan</h2>
+<p>Sentry is the category default for a reason: the SDKs are mature (JavaScript, Python, Go, Rust, mobile), issue grouping is excellent, and release tracking tells you which deploy broke things.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>~5,000 errors per month on the free Developer plan — enough for a side project with modest traffic</li>
+<li>Source-map support for JavaScript so stack traces point at your code, not minified noise</li>
+<li>Release + commit tracking: &quot;this regression shipped in v1.4.2&quot; is a 10-second answer</li>
+<li>Email and (paid-plan) Slack/Discord alerting; on free you at least get email</li>
+<li>30-day event retention on free — old issues age out, which stings but is fair</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>One user account. No teammate can triage with you on free.</li>
+<li>5,000 events sounds like a lot until one unhandled loop fires 400 times in an hour. Without quota alerts you can blow the cap silently — Sentry stops collecting, and you find out when a real user&#x27;s bug disappears from the dashboard.</li>
+<li>Performance monitoring and session replay are paid add-ons. Don&#x27;t let anyone upsell you into them for a side project.</li>
+</ul>
+<h3>Best for</h3>
+<p>Nearly every side project that handles real user input. If you only set up one tool from this list, make it this one — with a hard quota alert configured on day one.</p>
+<h2>Runner-up: GlitchTip, self-hosted and unlimited</h2>
+<p>GlitchTip is an open-source error tracker that speaks Sentry&#x27;s ingestion protocol — you keep the Sentry SDKs and point the DSN at your own server.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Unlimited events, unlimited retention, unlimited users — it&#x27;s your server</li>
+<li>Sentry-compatible SDKs, so migration is a one-line DSN change</li>
+<li>Docker Compose setup gets you running in 15 minutes</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>You are the ops team. Postgres, Redis, the workers, the upgrades — all yours. For a side project this is the classic &quot;the monitoring tool becomes the second project&quot; trap.</li>
+<li>No official hosted free tier that matches self-hosted capability; the hosted product is paid.</li>
+<li>Grouping quality is decent but not Sentry-level. You&#x27;ll dedupe noisy issues by hand more often.</li>
+</ul>
+<h3>Best for</h3>
+<p>Developers who already run a VPS and want zero quotas. If you don&#x27;t already run infrastructure, this is more setup than it&#x27;s worth — use Sentry&#x27;s free tier instead.</p>
+<h2>Third option: Rollbar&#x27;s free plan</h2>
+<p>Rollbar is the &quot;old guard&quot; here and still perfectly usable.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>~5,000 events/month on the free plan</li>
+<li>Clean error pages with stack traces and context</li>
+<li>Deploy tracking and basic alerting</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>The free plan&#x27;s history and feature set are deliberately thin — the upgrade path is aggressive compared to Sentry&#x27;s</li>
+<li>SDK coverage outside JS/PHP/Python/Ruby is weaker</li>
+<li>Community momentum has shifted to Sentry and open-source alternatives; fewer recent integrations</li>
+</ul>
+<h3>Best for</h3>
+<p>Teams already on Rollbar from before, or projects whose stack matches Rollbar&#x27;s best-supported languages. As a fresh start in 2026, Sentry&#x27;s free tier does more.</p>
+<h2>When you outgrow free</h2>
+
+<aside class="cta">
+  <p>👉 Ready to stop paying for a stack of tools that do the same job?</p>
+  <p><strong>systeme.io</strong>: landing pages, email, courses, and a 60% recurring commission — all in one free platform. Turn your readers into a recurring income stream.</p>
+  <a class="cta-btn" href="https://systeme.io/haythomp" target="_blank" rel="sponsored nofollow">Try systeme.io free &nbsp;→</a>
+</aside>
+
+<p>Here&#x27;s the honest upgrade math. Error monitoring stays free-friendly until monitoring stops being the problem and <em>revenue</em> becomes the problem. The moment your side project has paying users, the questions change: is this thing sustainable, how do I get more users, how do I charge them?</p>
+<p>That&#x27;s when a dev-tool free tier gives way to a business platform. This is the moment most indie hackers hit <strong>when you outgrow free</strong> developer tooling and realize the next constraint isn&#x27;t bugs — it&#x27;s distribution. The fix isn&#x27;t a bigger error quota; it&#x27;s a place to sell. <a href="https://systeme.io/haythomp">systeme.io</a> has a free plan that covers landing pages, email, and funnels in one place — the 14-day trial needs no card, so you can test whether it fits before paying anything.</p>
+<table><tr><th>Tool</th><th>Best for</th><th>Free tier survives…</th></tr><tr><td>Sentry free</td><td>95% of side projects</td><td>Modest traffic, solo developer</td></tr><tr><td>GlitchTip self-hosted</td><td>You already run a VPS</td><td>Forever (your ops time willing)</td></tr><tr><td>Rollbar free</td><td>Legacy stacks, existing users</td><td>Short trials and small apps</td></tr><tr><td>systeme.io free plan</td><td>Selling what you built</td><td>Until you need the paid funnels</td></tr></table>
+<h2>Bottom line</h2>
+<p>Set up Sentry&#x27;s free Developer plan today, configure a quota alert at 80% of 5,000 events, and turn on release tracking. That single afternoon of setup catches the bugs that would otherwise cost you users silently. Self-host GlitchTip only if you already love running Postgres in production.</p>
+<p>And when the errors stop being your problem — because the project is making money — move the energy to the platform that collects it. Start free: <a href="https://systeme.io/haythomp">systeme.io</a>.</p>
+<p><a href="#the-honest-reality">Back to the honest comparison table</a></p>
+<a class="back" href="https://haythomp30.github.io/affiliate_agent/">← Back to all posts</a>
+</main>
+<footer>
+  <p>Independent developer. Affiliate links (systeme.io, 60% recurring) earn us a commission at no cost to you.</p>
+</footer>
+</body>
+</html>

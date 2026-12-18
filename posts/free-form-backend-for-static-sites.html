@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Form Backends for Static Sites in 2026: Netlify Forms, Formspree, Web3Forms</title>
+<meta name="description" content="Collect leads and messages from a static site without running a server. Real free-tier limits, spam protection, and the DIY Cloudflare Worker option.">
+<meta name="keywords" content="static site form backend,formspree free,netlify forms,web3forms,contact form without backend">
+<link rel="stylesheet" href="https://haythomp30.github.io/affiliate_agent/css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://haythomp30.github.io/affiliate_agent/">💸 Solo Dev Income</a>
+  <nav><a href="https://haythomp30.github.io/affiliate_agent/">All posts</a></nav>
+</header>
+<main class="post">
+<h1>Free Form Backend for Static Sites in 2026: Netlify, Formspree, and Web3Forms</h1>
+<p>A static site is the best-performing side project stack there is: fast, cheap, boring to operate. Then you add a contact form — and suddenly you need a backend, which is exactly the thing you spent a weekend deleting.</p>
+<p>Form backends solve this. You point a plain HTML <code>&lt;form&gt;</code> at someone else&#x27;s API, they catch the submission, and it lands in your inbox, spreadsheet, or webhook. The free tiers in 2026 are good enough for most side projects; the traps are submission caps, spam, and &quot;free&quot; plans that quietly stop delivering email.</p>
+<p>Here&#x27;s the honest map of what&#x27;s free, what it really costs you, and when a form is the first domino toward needing a real platform.</p>
+<h2>The honest reality</h2>
+<table><tr><th>Service</th><th>Free tier (2026)</th><th>Delivery</th><th>The catch</th></tr><tr><td>Netlify Forms</td><td>~100 submissions/month (host on Netlify)</td><td>Dashboard + email</td><td>Only works for sites hosted on Netlify; spam filtering is basic on free</td></tr><tr><td>Formspree</td><td>~50 submissions/month</td><td>Email + dashboard</td><td>Cap is low; overage means upgrading, not overage charges</td></tr><tr><td>Web3Forms</td><td>Generous free submission quota</td><td>Email + API</td><td>Small company; verify deliverability before you rely on it</td></tr><tr><td>DIY Cloudflare Worker + KV/ email</td><td>Free within Worker limits</td><td>Whatever you build</td><td>You write it, you debug it, you own spam</td></tr></table>
+<h2>The #1 pick: Netlify Forms (if your site is already on Netlify)</h2>
+<p>If you&#x27;re hosting on Netlify — which for a static side project is a perfectly good default — their built-in form handling is the least friction available.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Add a <code>data-netlify=&quot;true&quot;</code> attribute and a form name; Netlify parses submissions automatically</li>
+<li>~100 submissions/month free, enough for a portfolio or small product site</li>
+<li>Spam filtering (honeypot + Akismet-class filtering on higher tiers; free gets basic protection)</li>
+<li>Submission dashboard, CSV export, email notifications, and webhook/API access</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>Netlify-only. Move the site to Cloudflare Pages or GitHub Pages and the forms die with it.</li>
+<li>100/month disappears faster than you think on a landing page that goes mildly viral — or on a site with no spam protection for the first week.</li>
+<li>File uploads and multi-page form state are limited on free.</li>
+</ul>
+<h3>Best for</h3>
+<p>Portfolio sites, docs sites, and landing pages already hosted on Netlify. Zero setup is the whole value proposition.</p>
+<h2>Runner-up: Formspree, the platform-agnostic option</h2>
+<p>Formspree has been the default &quot;form for any static site&quot; service for years, and the integration story is still the cleanest: point the form&#x27;s <code>action</code> at their endpoint, done.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Works with any host — GitHub Pages, Cloudflare Pages, your grandma&#x27;s Apache box</li>
+<li>~50 submissions/month free with email delivery and a dashboard</li>
+<li>Spam filtering (basic on free, stronger paid), file-upload endpoints, and JS-less graceful degradation</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>50 submissions/month is <em>small</em>. One Reddit mention and you&#x27;re either upgrading or silently losing leads — Formspree&#x27;s free plan stops accepting rather than surprising you with a bill, which is nice, but a dead form is still a dead form.</li>
+<li>Custom form name endpoints and some conveniences (reCAPTCHA integration, Stripe payments on forms) are paid.</li>
+</ul>
+<h3>Best for</h3>
+<p>Sites not on Netlify that need a contact form <em>today</em> and expect under ~50 leads/month.</p>
+<h2>Third option: Web3Forms and the rest of the generous-quota crowd</h2>
+<p>Web3Forms (and similar services like Getform, FormRedirect, and formsubmit.co) compete on exactly one axis: bigger free quotas.</p>
+<h3>What you actually get</h3>
+<ul>
+<li>Web3Forms: a public access key, a POST endpoint, and a free monthly submission quota that&#x27;s typically several times Formspree&#x27;s</li>
+<li>Email delivery with your reply-to set to the user&#x27;s address</li>
+<li>No accountRequired complexity for basic use — sign up, get a key, embed</li>
+</ul>
+<h3>Where it breaks</h3>
+<ul>
+<li>Longevity and deliverability are the real risks. Smaller providers&#x27; transactional email gets marked as spam more often, and &quot;the company disappeared&quot; is a real failure mode in this category.</li>
+<li>Dashboards and spam tooling are thin. You&#x27;re getting a pipe, not a product.</li>
+<li>Test before you trust: send 20 test submissions and check spam folders with real providers (Gmail, Outlook, iCloud) before pointing a live landing page at it.</li>
+</ul>
+<h3>Best for</h3>
+<p>Hobby projects and prototypes where the quota matters more than the guarantees. Pair with a daily inbox check.</p>
+<h2>The DIY option: Cloudflare Worker + your own email</h2>
+<p>For the completionists: a Cloudflare Worker can accept a POST, validate it, and forward it — via email (through Resend, Postmark, or Cloudflare&#x27;s own email sending where available), a Google Sheet, a Notion database, or a Discord webhook.</p>
+<ul>
+<li>Workers free tier: 100,000 requests/day — form spam won&#x27;t dent it</li>
+<li>You control validation, rate limiting, and storage (KV or D1 for submissions)</li>
+<li>Total cost: $0 within free limits, total control, total responsibility</li>
+</ul>
+<p>The cost is a weekend of &quot;why is spam in my Discord&quot; debugging and maintaining honeypots and Turnstile keys. Build it only if learning the Worker platform is itself the goal.</p>
+<h3>Best for</h3>
+<p>Developers who want submission data in <em>their</em> database, not a vendor&#x27;s dashboard.</p>
+<h2>When you outgrow free</h2>
+
+<aside class="cta">
+  <p>👉 Ready to stop paying for a stack of tools that do the same job?</p>
+  <p><strong>systeme.io</strong>: landing pages, email, courses, and a 60% recurring commission — all in one free platform. Turn your readers into a recurring income stream.</p>
+  <a class="cta-btn" href="https://systeme.io/haythomp" target="_blank" rel="sponsored nofollow">Try systeme.io free &nbsp;→</a>
+</aside>
+
+<p>Here&#x27;s the pattern nobody tells you: the contact form is usually the first revenue-adjacent artifact you ever build. Someone fills it out, and that person is a <em>lead</em>. Free form backends deliver leads to an inbox — and then the leads sit there, because inboxes don&#x27;t nurture, segment, or follow up.</p>
+<p><strong>When you outgrow free</strong> form plumbing, the honest next step isn&#x27;t a bigger form quota — it&#x27;s a platform that catches the lead and converts it: landing page, email sequence, and checkout in one place. <a href="https://systeme.io/haythomp">systeme.io</a> runs on a free plan that includes funnels and email, so the leap from &quot;static site + form&quot; to &quot;static site + form + automated follow-up that sells&quot; costs nothing to test — 14-day trial, no card.</p>
+<table><tr><th>Tool</th><th>Best for</th><th>Free tier survives…</th></tr><tr><td>Netlify Forms</td><td>Sites already on Netlify</td><td>~100 leads/month</td></tr><tr><td>Formspree</td><td>Any host, low volume</td><td>~50 leads/month</td></tr><tr><td>Web3Forms</td><td>Quota-hungry hobby projects</td><td>Until deliverability betrays you</td></tr><tr><td>Cloudflare Worker DIY</td><td>You want the data yourself</td><td>Indefinitely (your weekend)</td></tr><tr><td>systeme.io free plan</td><td>Turning leads into revenue</td><td>Until funnels need paying</td></tr></table>
+<h2>Bottom line</h2>
+<p>Already on Netlify? Use Netlify Forms and don&#x27;t overthink it. Not on Netlify? Formspree&#x27;s free tier for a contact form, Web3Forms if volume matters more than polish — and test deliverability before launch either way. Whatever you pick, wire the submission to <em>somewhere you check daily</em>; a lead in a dashboard nobody opens is a lead you never had.</p>
+<p>And once leads start arriving, give them somewhere to go besides the void. Start free: <a href="https://systeme.io/haythomp">systeme.io</a>.</p>
+<p><a href="#the-honest-reality">Back to the honest comparison table</a></p>
+<a class="back" href="https://haythomp30.github.io/affiliate_agent/">← Back to all posts</a>
+</main>
+<footer>
+  <p>Independent developer. Affiliate links (systeme.io, 60% recurring) earn us a commission at no cost to you.</p>
+</footer>
+</body>
+</html>
