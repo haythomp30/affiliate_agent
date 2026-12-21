@@ -1,0 +1,49 @@
+=== Affiliate Business Pipeline ===
+
+Generated: free-database-backup-for-side-projects
+Generated: free-queue-monitoring-for-side-projects
+
+✅ 2 posts generated
+
+  built: css/style.css
+  built: posts/free-analytics-for-side-projects.html
+  built: posts/free-api-rate-limiting-for-side-projects.html
+  built: posts/free-api-testing-alternative-to-postman.html
+  built: posts/free-caching-for-side-projects.html
+  built: posts/free-ci-cd-for-personal-projects.html
+  built: posts/free-code-hosting-for-students-github-vs-gitlab.html
+  built: posts/free-database-backup-for-side-projects.html
+  built: posts/free-database-for-side-projects-postgres.html
+  built: posts/free-email-marketing-for-side-projects.html
+  built: posts/free-error-monitoring-for-side-projects.html
+  built: posts/free-file-storage-for-side-projects.html
+  built: posts/free-form-backend-for-static-sites.html
+  built: posts/free-git-repo-hosting-for-open-source-2026.html
+  built: posts/free-landing-page-builders-for-developers.html
+  built: posts/free-logging-for-side-projects.html
+  built: posts/free-queue-for-background-jobs.html
+  built: posts/free-queue-monitoring-for-side-projects.html
+  built: posts/free-search-for-side-projects.html
+  built: posts/free-secret-management-for-side-projects.html
+  built: posts/free-uptime-monitoring-for-side-projects.html
+  built: posts/free-webhooks-for-side-projects.html
+  built: index.html
+  built: sitemap.xml
+
+✅ 21 posts published to site/
+
+Traceback (most recent call last):
+  File "/Users/haythomp/affiliate_agent/run_pipeline.py", line 104, in <module>
+    main()
+  File "/Users/haythomp/affiliate_agent/run_pipeline.py", line 99, in main
+    deploy_to_gh_pages("auto: deploy site")
+  File "/Users/haythomp/affiliate_agent/run_pipeline.py", line 44, in deploy_to_gh_pages
+    run(["git", "checkout", "gh-pages"])
+  File "/Users/haythomp/affiliate_agent/run_pipeline.py", line 26, in run
+    raise RuntimeError(f"Command failed: {' '.join(cmd)}\n{result.stderr}")
+RuntimeError: Command failed: git checkout gh-pages
+error: Your local changes to the following files would be overwritten by checkout:
+	build.py
+Please commit your changes or stash them before you switch branches.
+Aborting
+
