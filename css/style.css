@@ -48,5 +48,6 @@ li { margin: 5px 0; color: var(--text); }
 #posts .card h3 { margin: 4px 0 6px; color: var(--text); }
 #posts .card p { color: var(--muted); margin: 0 0 10px; }
 #posts .card .meta { color: var(--muted); font-size: 0.8rem; }
+.disclosure { font-size: 0.85rem; color: var(--muted); font-style: italic; margin-top: 0; }
 footer { border-top: 1px solid var(--border); max-width: 780px; margin: 0 auto; padding: 32px 20px; color: var(--muted); font-size: 0.85rem; text-align: center; }
 @media (max-width: 600px) { .hero h1 { font-size: 1.8rem; } body { font-size: 16px; } }
