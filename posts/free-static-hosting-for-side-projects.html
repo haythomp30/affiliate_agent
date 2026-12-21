@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Static Hosting for Side Projects in 2026: Netlify vs. Vercel vs. systeme.io</title>
-<meta name="description" content="Which static host&#x27;s free tier survives real traffic? Bandwidth caps, build limits, and honest gaps compared.">
-<meta name="keywords" content="free static hosting,netlify free tier,vercel free,static hosting side project">
+<title>Free Static Hosting for Side Projects in 2026: Netlify vs Vercel, and the 30-Day Pause</title>
+<meta name="description" content="The honest 2026 state of free static hosting: Netlify (100 GB, 300 build minutes, 1 concurrent build), Vercel Hobby (100 GB, 1M requests, non-commercial only), and systeme.io — real limits and what breaks first.">
+<meta name="keywords" content="free static hosting for side projects,netlify free tier limits,vercel hobby plan limits,free static hosting 2026,netlify vs vercel free">
 <link rel="stylesheet" href="https://haythomp30.github.io/affiliate_agent/css/style.css">
 </head>
 <body>
@@ -14,14 +14,23 @@
   <nav><a href="https://haythomp30.github.io/affiliate_agent/">All posts</a></nav>
 </header>
 <main class="post">
-<h1>Free Static Hosting for Side Projects in 2026: Netlify vs. Vercel vs. systeme.io</h1>
-<p class="disclosure">This post contains affiliate links — I may earn a commission if you sign up, at no extra cost to you.</p><p>You need to host static sites — but free hosts cap bandwidth or builds.</p>
-<p>This guide maps the free tiers that actually survive scrutiny in 2026, and the moment each one stops being free — the point where you outgrow the free tier and need a recurring-revenue platform.</p>
-<h2>The honest reality</h2>
-<table><tr><th>Platform</th><th>Free tier (2026)</th><th>Real limit</th><th>Best at</th></tr><tr><td>Netlify</td><td>Free tier available</td><td>Real limits vary</td><td>Best at Netlify</td></tr><tr><td>Vercel</td><td>Free tier available</td><td>Real limits vary</td><td>Best at Vercel</td></tr><tr><td>systeme.io</td><td>Free tier available</td><td>Real limits vary</td><td>Best at systeme.io</td></tr></table>
+<h1>Free Static Hosting for Side Projects: Netlify, Vercel, and the 30-Day Pause (2026)</h1>
+<p class="disclosure">This post contains affiliate links — I may earn a commission if you sign up, at no extra cost to you.</p><p><em>This post contains affiliate links — I may earn a commission if you sign up, at no extra cost to you.</em></p>
 <h2>Why this matters</h2>
-<p>Netlify is free with generous bandwidth. Vercel gates features. systeme.io bundles hosting with your funnel.</p>
-<p>The recurring-revenue moment: once your project grows past the free tier, you need a platform that charges you monthly but delivers ongoing value. That&#x27;s the affiliate moment — the point where a free tool stops being free and a paid platform becomes the rational choice.</p>
+<p>Free static hosting isn&#x27;t a bandwidth fight — it&#x27;s a <em>pause</em> fight. Netlify&#x27;s Free plan (netlify.com/pricing, checked Dec 2026): <strong>100 GB bandwidth, 300 build minutes, 1 concurrent build, 10 GB storage</strong>, 125,000 function invocations, and 1 million edge function invocations. Vercel Hobby (vercel.com/docs/plans/hobby, checked Dec 2026): <strong>100 GB Fast Data Transfer, 10 GB Fast Origin Transfer, 1,000,000 CDN requests, 4 CPU-hours of Active CPU</strong>, 200 projects, 100 deployments/day — and <strong>personal or non-commercial use only</strong>. When you exceed a Hobby limit, the feature pauses, usually for 30 days, and you can&#x27;t buy more.</p>
+<h2>1. Netlify (the generous one)</h2>
+<p>Netlify Free: 100 GB bandwidth and 300 build minutes per month, with email warnings at 50%, 75%, 90%, and 100% of usage. Free forever, no credit card, unlimited deploy previews, your own domain. The credit-based plan (300 credits) applies to new accounts from Sept 2025.</p>
+<p>Where it breaks: <strong>1 concurrent build</strong>. Push two sites at once and the second waits. And when a site exceeds its monthly limits, it <strong>pauses until the next billing cycle</strong> — one bad month takes the whole account down, not just the site that overshot. Web Analytics is a $9/site/mo add-on, not free.</p>
+<h2>2. Vercel (the developer&#x27;s default)</h2>
+<p>Vercel Hobby: 100 GB Fast Data Transfer, 10 GB Fast Origin Transfer, 1,000,000 CDN requests, 1,000,000 function invocations, 4 CPU-hours Active CPU, 360 GB-hours provisioned memory, 200 projects, 100 deployments/day. The quiet trap: <strong>10 GB Fast Origin Transfer</strong> — uncached and dynamic traffic eats it faster than the headline 100 GB.</p>
+<p>Where it breaks: <strong>Hobby is personal or non-commercial use only.</strong> Deploy a client site or a product on Hobby and you&#x27;re technically breaking the terms. Exceed a limit and the feature pauses for up to 30 days — and Hobby has no way to buy more. Runtime logs keep only 1 hour of history, so debugging a flaky deploy is archaeology.</p>
+<h2>3. systeme.io (the bundled option)</h2>
+<p>systeme.io&#x27;s free plan (systeme.io/pricing, checked Dec 2026): <strong>2,000 contacts, 3 sales funnels, unlimited email sends, 1 custom domain, unlimited file storage</strong>, no credit card, never expires. Hosting bundled with funnels and email.</p>
+<p>Where it breaks: <strong>1 automation rule, 1 email campaign</strong>, and a <strong>$10,000 lifetime sales cap</strong> that freezes checkout. It&#x27;s a funnel host, not a code host — no build minutes, no functions, no Git deploys. If your &quot;static site&quot; is a landing page that sells, it&#x27;s the pick; if it&#x27;s an app, it isn&#x27;t.</p>
+<h2>The surprise</h2>
+<p>Vercel&#x27;s Hobby plan includes <strong>100 GB of Fast Data Transfer</strong> — but the real cap is <strong>10 GB of Fast Origin Transfer</strong>, which only the docs&#x27; fine print mentions. A site with poor cache headers can burn through 10 GB in a day. And Netlify&#x27;s 300 build minutes sounds generous until you do the math: at ~2 minutes per build, that&#x27;s ~150 deploys a month. Both free tiers pause instead of bill — so the &quot;free&quot; tier is a cliff, not a slope.</p>
+<h2>Head-to-head</h2>
+<table><tr><th></th><th>Netlify</th><th>Vercel</th><th>systeme.io</th></tr><tr><td>Free plan</td><td>Free forever (no card)</td><td>Hobby (personal/non-commercial only)</td><td>Free forever (no card)</td></tr><tr><td>Bandwidth</td><td>100 GB</td><td>100 GB + 10 GB origin</td><td>Unlimited file storage</td></tr><tr><td>Build limits</td><td>300 min, 1 concurrent</td><td>100 deploys/day</td><td>None (no code deploys)</td></tr><tr><td>Over the limit</td><td>Pauses to next cycle</td><td>Pauses ~30 days</td><td>$10k lifetime sales cap</td></tr><tr><td>Breaks when</td><td>Two sites build at once</td><td>You go commercial</td><td>You need a second automation</td></tr></table>
 <h2>The pick</h2>
 <p>Among these, <strong>systeme.io</strong> is the structurally most generous free plan — it&#x27;s a full funnel platform, not a crippled single tool. When you outgrow free, it&#x27;s the platform that makes you whole: landing pages, email, courses, and recurring revenue in one place.</p>
 <h2>What to do next</h2>
@@ -37,6 +46,8 @@
 <li>Set up monitoring or tracking to know when you hit the limit.</li>
 <li>When you outgrow free, move to the platform that delivers recurring value.</li>
 </ol>
+<p>---</p>
+<p><em>Disclosure: Some links on this site are affiliate links. If you sign up through them, I may earn a commission at no extra cost to you.</em></p>
 <a class="back" href="https://haythomp30.github.io/affiliate_agent/">← Back to all posts</a>
 </main>
 <footer>
