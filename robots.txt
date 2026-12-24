@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haythomp30.github.io/affiliate_agent/sitemap.xml
